@@ -1,0 +1,28 @@
+{
+  "name": "ugunja-ai-logistics",
+  "version": "1.0.0",
+  "description": "AI-powered logistics and authentication platform for the LPG industry",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Static site - no build required'",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "AI",
+    "logistics",
+    "LPG",
+    "route-optimization",
+    "predictive-maintenance",
+    "demand-forecasting",
+    "digital-authentication",
+    "hackathon"
+  ],
+  "author": "Ugunja Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ugunja-ai-logistics.git"
+  },
+  "homepage": "https://ugunja-ai-logistics.vercel.app"
+}

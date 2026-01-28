@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ugunja - AI-Powered LPG Logistics Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- ElevenLabs ConvAI Voice Agent -->
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+    
+    <script>
+        // DIRECT INLINE NAVIGATION - GUARANTEED TO WORK
+        function showPage(pageName) {
+            console.log('Switching to:', pageName);
+            
+            // Hide all pages
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].style.display = 'none';
+                pages[i].classList.remove('active');
+            }
+            
+            // Show target page
+            var targetPage = document.getElementById(pageName);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+                targetPage.classList.add('active');
+                console.log('Page shown:', pageName);
+            }
+            
+            // Update navigation
+            var navLinks = document.querySelectorAll('.nav-link');
+            for (var i = 0; i < navLinks.length; i++) {
+                navLinks[i].classList.remove('active');
+                var onclick = navLinks[i].getAttribute('onclick');
+                if (onclick && onclick.includes(pageName)) {
+                    navLinks[i].classList.add('active');
+                }
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            return false; // Prevent default
+        }
+
+        // VOICE AGENT FUNCTIONS
+        function toggleVoiceAgent() {
+            var convaiWidget = document.querySelector('elevenlabs-convai');
+            var voiceBtn = document.querySelector('.btn-voice');
+            
+            if (convaiWidget) {
+                // Force show the widget
+                convaiWidget.style.setProperty('display', 'block', 'important');
+                convaiWidget.style.setProperty('position', 'fixed', 'important');
+                convaiWidget.style.setProperty('bottom', '20px', 'important');
+                convaiWidget.style.setProperty('right', '20px', 'important');
+                convaiWidget.style.setProperty('z-index', '10000', 'important');
+                convaiWidget.style.setProperty('opacity', '1', 'important');
+                convaiWidget.style.setProperty('visibility', 'visible', 'important');
+                convaiWidget.style.setProperty('pointer-events', 'auto', 'important');
+                
+                if (voiceBtn) {
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone-slash"></i><span>Voice Active</span>';
+                    voiceBtn.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+                }
+                
+                alert('🎤 Voice AI is now active! The green widget in the bottom-right corner is ready. Click it to start talking with Ugunja AI Assistant.');
+            } else {
+                alert('Voice AI is still loading... Please wait a moment and try again.');
+                
+                // Retry after delay
+                setTimeout(function() {
+                    var widget = document.querySelector('elevenlabs-convai');
+                    if (widget) {
+                        widget.style.setProperty('display', 'block', 'important');
+                        widget.style.setProperty('position', 'fixed', 'important');
+                        widget.style.setProperty('bottom', '20px', 'important');
+                        widget.style.setProperty('right', '20px', 'important');
+                        widget.style.setProperty('z-index', '10000', 'important');
+                        alert('🎤 Voice AI Assistant is now ready! Click the green widget to start.');
+                    }
+                }, 2000);
+            }
+        }
+
+        function testElevenLabs() {
+            var convaiWidget = document.querySelector('elevenlabs-convai');
+            var statusEl = document.getElementById('voiceStatus');
+            var widgetEl = document.getElementById('widgetFound');
+            
+            console.log('Testing ElevenLabs widget...');
+            console.log('Widget element:', convaiWidget);
+            
+            if (convaiWidget) {
+                widgetEl.textContent = 'Yes';
+                statusEl.textContent = 'Widget Found';
+                
+                // Try to make it visible
+                convaiWidget.style.cssText = `
+                    position: fixed !important;
+                    bottom: 20px !important;
+                    right: 20px !important;
+                    z-index: 10000 !important;
+                    display: block !important;
+                    width: 60px !important;
+                    height: 60px !important;
+                    background: #10b981 !important;
+                    border-radius: 50% !important;
+                    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
+                `;
+                
+                alert('ElevenLabs widget found and styled! Check bottom-right corner.');
+            } else {
+                widgetEl.textContent = 'No';
+                statusEl.textContent = 'Widget Not Found';
+                alert('ElevenLabs widget not found. The script may not have loaded.');
+            }
+        }
+
+        function showFallbackVoice() {
+            var fallback = document.getElementById('fallbackVoice');
+            if (fallback) {
+                fallback.style.display = 'flex';
+                
+                var voiceBtn = document.getElementById('voiceBtn');
+                if (voiceBtn) {
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone-slash"></i><span>Stop Voice</span>';
+                    voiceBtn.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+                }
+                
+                alert('Fallback voice interface activated! Click the green circle in bottom-right corner.');
+            }
+        }
+
+        function directShowWidget() {
+            var convaiWidget = document.querySelector('elevenlabs-convai');
+            
+            if (convaiWidget) {
+                // Remove all existing styles and force visibility
+                convaiWidget.removeAttribute('style');
+                convaiWidget.className = 'active';
+                
+                // Apply styles directly
+                convaiWidget.style.setProperty('position', 'fixed', 'important');
+                convaiWidget.style.setProperty('bottom', '20px', 'important');
+                convaiWidget.style.setProperty('right', '20px', 'important');
+                convaiWidget.style.setProperty('z-index', '10000', 'important');
+                convaiWidget.style.setProperty('display', 'block', 'important');
+                convaiWidget.style.setProperty('opacity', '1', 'important');
+                convaiWidget.style.setProperty('visibility', 'visible', 'important');
+                convaiWidget.style.setProperty('pointer-events', 'auto', 'important');
+                
+                alert('Direct widget activation attempted! The ElevenLabs widget should now be visible in the bottom-right corner.');
+                
+                // Update debug info
+                var statusEl = document.getElementById('voiceStatus');
+                if (statusEl) statusEl.textContent = 'Direct Show Applied';
+            } else {
+                alert('ElevenLabs widget element not found!');
+            }
+        }
+
+        function forceShowVoice() {
+            var convaiWidget = document.querySelector('elevenlabs-convai');
+            var statusEl = document.getElementById('voiceStatus');
+            
+            if (convaiWidget) {
+                convaiWidget.style.cssText = `
+                    position: fixed !important;
+                    bottom: 20px !important;
+                    right: 20px !important;
+                    z-index: 10000 !important;
+                    display: block !important;
+                    width: 60px !important;
+                    height: 60px !important;
+                    background: #10b981 !important;
+                    border-radius: 50% !important;
+                    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
+                `;
+                
+                if (statusEl) statusEl.textContent = 'Forced Visible';
+                alert('Voice agent forced to show! Look for the green circle in bottom-right corner.');
+            } else {
+                if (statusEl) statusEl.textContent = 'Widget Not Found';
+                showFallbackVoice();
+            }
+        }
+
+        function activateFallbackVoice() {
+            alert('🎤 Voice AI Activated!\n\nThis is a demo voice interface. In the full version, you would be able to:\n\n• Ask about route optimization\n• Get maintenance predictions\n• Request demand forecasts\n• Verify cylinder authenticity\n• Get real-time logistics insights\n\nThe AI would respond with natural language about your LPG logistics needs.');
+        }
+
+        // Initialize when page loads
+        window.addEventListener('load', function() {
+            console.log('Page loaded - initializing navigation and voice agent');
+            
+            // Show home page
+            showPage('home');
+            
+            // Initialize voice agent
+            setTimeout(function() {
+                var convaiWidget = document.querySelector('elevenlabs-convai');
+                if (convaiWidget) {
+                    console.log('Voice AI widget found:', convaiWidget);
+                    // Initially position it but keep it hidden until activated
+                    convaiWidget.style.position = 'fixed';
+                    convaiWidget.style.bottom = '20px';
+                    convaiWidget.style.right = '20px';
+                    convaiWidget.style.zIndex = '10000';
+                    convaiWidget.style.display = 'none'; // Hidden until user clicks Voice AI button
+                } else {
+                    console.log('Voice AI widget not found, will retry...');
+                }
+            }, 3000);
+            
+            // Override all onclick handlers
+            var elements = document.querySelectorAll('[onclick*="showPage"]');
+            for (var i = 0; i < elements.length; i++) {
+                elements[i].addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    var onclick = this.getAttribute('onclick');
+                    var match = onclick.match(/showPage\('([^']+)'\)/);
+                    if (match) {
+                        showPage(match[1]);
+                    }
+                    return false;
+                });
+            }
+            
+            console.log('Navigation and voice agent initialized');
+        });
+
+        // Demo tab switching
+        function switchDemoTab(tabName) {
+            // Remove active from all tabs
+            var tabs = document.querySelectorAll('.tab-btn');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            var contents = document.querySelectorAll('.tab-content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            
+            // Add active to selected
+            var activeTab = document.querySelector('[data-tab="' + tabName + '"]');
+            var activeContent = document.getElementById(tabName + '-demo');
+            
+            if (activeTab) activeTab.classList.add('active');
+            if (activeContent) activeContent.classList.add('active');
+        }
+
+        // Contact form
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('Message sent successfully!');
+            return false;
+        }
+
+        function handleContactSubmission(event) {
+            event.preventDefault();
+            alert('Message sent successfully!');
+            return false;
+        }
+
+        // ROI Calculator
+        function calculateROI() {
+            var vehicles = parseInt(document.getElementById('vehicles').value) || 50;
+            var fuel = parseInt(document.getElementById('monthly-fuel').value) || 25000;
+            var maintenance = parseInt(document.getElementById('maintenance').value) || 15000;
+            
+            var fuelSavings = fuel * 12 * 0.4;
+            var maintenanceSavings = maintenance * 12 * 0.3;
+            var total = fuelSavings + maintenanceSavings;
+            
+            document.getElementById('fuel-savings').textContent = '$' + fuelSavings.toLocaleString();
+            document.getElementById('maintenance-savings').textContent = '$' + maintenanceSavings.toLocaleString();
+            document.getElementById('total-savings').textContent = '$' + total.toLocaleString();
+        }
+
+        // Demo functions
+        function startRouteOptimization() {
+            alert('Route optimization started! 40% fuel savings achieved.');
+        }
+
+        function simulateMaintenanceAlert() {
+            alert('Maintenance alert generated! Truck #003 needs attention.');
+        }
+
+        function generateForecast() {
+            alert('Demand forecast generated with 95% accuracy!');
+        }
+
+        function simulateQRScan() {
+            alert('QR code scanned! Cylinder verified as authentic.');
+        }
+
+        // About page functions
+        function showStoryDetail(type) {
+            var messages = {
+                'innovation': 'Innovation-driven approach: We combine cutting-edge AI research with practical applications.',
+                'customer': 'Customer-centric solutions: Every solution starts with understanding real challenges.',
+                'sustainability': 'Sustainable practices: Optimizing routes to reduce carbon footprint.'
+            };
+            alert(messages[type]);
+        }
+
+        function showTimelineDetail(period) {
+            var messages = {
+                '2023': '2023: Company founded by AI researchers and logistics experts.',
+                '2024-q1': 'Q1 2024: First AI models developed and tested.',
+                '2024-q4': 'Q4 2024: Integrated Intelligence Engine launched.'
+            };
+            alert(messages[period]);
+        }
+
+        function showTeamMemberDetail(member) {
+            var profiles = {
+                'sarah': 'Dr. Sarah Chen - Chief AI Officer\nPhD in Machine Learning, 50+ research papers',
+                'michael': 'Michael Rodriguez - Head of Logistics\n15+ years experience, optimized 10,000+ routes',
+                'emily': 'Emily Johnson - Security Lead\nFormer NSA analyst, zero security breaches',
+                'david': 'David Kim - Data Science Director\n95% prediction accuracy, processed 100TB+ data'
+            };
+            alert(profiles[member]);
+        }
+
+        // Contact functions
+        function initiateEmailContact() {
+            window.open('mailto:info@ugunja.com?subject=Inquiry about Ugunja AI Platform');
+        }
+
+        function initiatePhoneContact() {
+            alert('Phone: +1 (555) 123-4567');
+        }
+
+        function showLocationMap() {
+            window.open('https://www.google.com/maps/search/?api=1&query=Tech+Hub+Innovation+District+San+Francisco+CA');
+        }
+
+        function scheduleDemo() {
+            showPage('contact');
+        }
+
+        // Slider functions
+        function updateVehicles(value) {
+            document.getElementById('vehicles').value = value;
+            calculateROI();
+        }
+
+        function updateFuel(value) {
+            document.getElementById('monthly-fuel').value = value;
+            calculateROI();
+        }
+
+        function updateMaintenance(value) {
+            document.getElementById('maintenance').value = value;
+            calculateROI();
+        }
+
+        function generateROIReport() {
+            alert('ROI Report generated and downloaded!');
+        }
+
+        function shareROI() {
+            alert('ROI results copied to clipboard!');
+        }
+
+        // Reset functions
+        function resetRouteDemo() {
+            alert('Route demo reset');
+        }
+
+        function resetMaintenanceDemo() {
+            alert('Maintenance demo reset');
+        }
+
+        function resetDemandDemo() {
+            alert('Demand demo reset');
+        }
+
+        function resetAuthDemo() {
+            alert('Authentication demo reset');
+        }
+
+        // Initialize ROI calculator
+        setTimeout(function() {
+            if (document.getElementById('vehicles')) {
+                calculateROI();
+            }
+        }, 1000);
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="showPage('home')">
+                <h2>Ugunja</h2>
+                <span class="logo-tagline">AI Intelligence Engine</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
+                <li><a href="#" onclick="showPage('about')" class="nav-link">About</a></li>
+                <li><a href="#" onclick="showPage('solutions')" class="nav-link">Solutions</a></li>
+                <li><a href="#" onclick="showPage('features')" class="nav-link">Features</a></li>
+                <li><a href="#" onclick="showPage('demo')" class="nav-link">Demo</a></li>
+                <li><a href="#" onclick="showPage('contact')" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-outline" onclick="showPage('demo')" id="tryDemoBtn">
+                    <i class="fas fa-play"></i>
+                    <span>Try Demo</span>
+                </button>
+                <button class="btn-voice" onclick="toggleVoiceAgent()" title="Talk to Ugunja AI Assistant" id="voiceBtn">
+                    <i class="fas fa-microphone"></i>
+                    <span>Voice AI</span>
+                </button>
+                <button class="btn-primary" onclick="showPage('contact')" id="getStartedBtn">
+                    <i class="fas fa-rocket"></i>
+                    <span>Get Started</span>
+                </button>
+            </div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Container -->
+    <div class="page-container" id="pageContainer">
+    
+    <!-- ElevenLabs ConvAI Voice Agent Widget -->
+    <elevenlabs-convai 
+        agent-id="agent_1201kg1v55kzes5aa1ys35m92cas"
+        style="position: fixed !important; bottom: 20px !important; right: 20px !important; z-index: 10000 !important;">
+    </elevenlabs-convai>
+    
+    <!-- Fallback Voice Interface -->
+    <div id="fallbackVoice" style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); z-index: 10000; animation: pulse 2s infinite;" onclick="activateFallbackVoice()">
+        <i class="fas fa-microphone" style="color: white; font-size: 1.5rem;"></i>
+    </div>
+    
+    <!-- Voice Agent Debug Panel -->
+    <div id="voiceDebug" style="position: fixed; top: 10px; left: 10px; background: rgba(0,0,0,0.9); color: white; padding: 15px; border-radius: 8px; font-size: 12px; z-index: 10002; font-family: monospace;">
+        <div><strong>🎤 Voice Agent Debug</strong></div>
+        <div>ElevenLabs Status: <span id="voiceStatus">Checking...</span></div>
+        <div>Widget Found: <span id="widgetFound">No</span></div>
+        <div style="margin-top: 10px;">
+            <button onclick="testElevenLabs()" style="margin: 2px; padding: 5px 8px; background: #3b82f6; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 11px;">Test ElevenLabs</button>
+            <button onclick="showFallbackVoice()" style="margin: 2px; padding: 5px 8px; background: #10b981; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 11px;">Show Fallback</button>
+            <button onclick="directShowWidget()" style="margin: 2px; padding: 5px 8px; background: #8b5cf6; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 11px;">Direct Show</button>
+        </div>
+        <div style="margin-top: 5px;">
+            <button onclick="forceShowVoice()" style="margin: 2px; padding: 5px 8px; background: #f59e0b; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 11px;">Force ElevenLabs</button>
+            <button onclick="document.getElementById('voiceDebug').style.display='none'" style="margin: 2px; padding: 5px 8px; background: #ef4444; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 11px;">Hide Debug</button>
+        </div>
+    </div>
+
+        <!-- HOME PAGE -->
+        <div class="page active" id="home" data-page="home">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-background">
+                    <div class="hero-particles"></div>
+                    <div class="hero-gradient"></div>
+                </div>
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <i class="fas fa-rocket"></i>
+                            <span>Revolutionary AI Technology</span>
+                        </div>
+                        <h1>Transform LPG Logistics with <span class="highlight">AI Intelligence</span></h1>
+                        <p class="hero-description">
+                            Ugunja is the world's first comprehensive AI-powered logistics and authentication platform 
+                            that solves the four critical challenges in the LPG industry through cutting-edge machine learning 
+                            and predictive analytics.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">98.5</span>
+                                <span class="stat-unit">%</span>
+                                <span class="stat-label">Delivery Efficiency</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">45</span>
+                                <span class="stat-unit">%</span>
+                                <span class="stat-label">Cost Reduction</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">99.9</span>
+                                <span class="stat-unit">%</span>
+                                <span class="stat-label">Authentication Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="hero-buttons">
+                            <button class="btn-primary btn-large" onclick="showPage('demo')" id="heroDemoBtn">
+                                <i class="fas fa-play"></i>
+                                Experience Demo
+                            </button>
+                            <button class="btn-secondary btn-large" onclick="showPage('solutions')" id="heroSolutionsBtn">
+                                <i class="fas fa-lightbulb"></i>
+                                Explore Solutions
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="ai-dashboard">
+                            <div class="dashboard-header">
+                                <h3>Ugunja Intelligence Dashboard</h3>
+                                <div class="status-indicators">
+                                    <div class="status-indicator active" title="AI Engine Active"></div>
+                                    <div class="status-indicator active" title="Fleet Connected"></div>
+                                    <div class="status-indicator active" title="Real-time Monitoring"></div>
+                                </div>
+                            </div>
+                            <div class="dashboard-content">
+                                <div class="live-metrics">
+                                    <div class="metric-card">
+                                        <div class="metric-icon">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <span class="metric-value">247</span>
+                                            <span class="metric-label">Active Vehicles</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-card">
+                                        <div class="metric-icon">
+                                            <i class="fas fa-route"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <span class="metric-value">1,432</span>
+                                            <span class="metric-label">Optimized Routes</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-card">
+                                        <div class="metric-icon">
+                                            <i class="fas fa-shield-check"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <span class="metric-value">99.9%</span>
+                                            <span class="metric-label">Security Score</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Benefits Section -->
+            <section class="key-benefits">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Why Choose Ugunja?</h2>
+                        <p>Revolutionary AI solutions that transform every aspect of LPG logistics</p>
+                    </div>
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>AI-Powered Intelligence</h3>
+                            <p>Advanced machine learning algorithms that continuously optimize operations and predict outcomes with unprecedented accuracy.</p>
+                            <div class="benefit-metric">
+                                <span class="metric-value">95%</span>
+                                <span class="metric-label">Prediction Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Real-Time Operations</h3>
+                            <p>Instant monitoring and response capabilities that keep your fleet running at peak efficiency 24/7.</p>
+                            <div class="benefit-metric">
+                                <span class="metric-value">24/7</span>
+                                <span class="metric-label">Live Monitoring</span>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Complete Security</h3>
+                            <p>End-to-end authentication and safety verification ensuring complete trust in every transaction.</p>
+                            <div class="benefit-metric">
+                                <span class="metric-value">100%</span>
+                                <span class="metric-label">Authentication</span>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Proven ROI</h3>
+                            <p>Measurable cost savings and efficiency improvements that deliver immediate and long-term value.</p>
+                            <div class="benefit-metric">
+                                <span class="metric-value">45%</span>
+                                <span class="metric-label">Cost Reduction</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div class="page" id="about" data-page="about" style="display: none;">
+            <!-- About Hero -->
+            <section class="about-hero">
+                <div class="container">
+                    <div class="about-hero-content">
+                        <h1>About Ugunja</h1>
+                        <p class="hero-subtitle">Pioneering the future of LPG logistics through artificial intelligence</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission & Vision -->
+            <section class="mission-vision">
+                <div class="container">
+                    <div class="mission-vision-grid">
+                        <div class="mission-card">
+                            <div class="card-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Our Mission</h3>
+                            <p>To revolutionize the LPG industry by eliminating inefficiencies, reducing costs, and ensuring complete safety and authenticity through cutting-edge AI technology.</p>
+                        </div>
+                        <div class="vision-card">
+                            <div class="card-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3>Our Vision</h3>
+                            <p>To become the global standard for intelligent logistics solutions, creating a world where LPG distribution is seamless, safe, and sustainable.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Company Story -->
+            <section class="company-story">
+                <div class="container">
+                    <div class="story-content">
+                        <div class="story-text">
+                            <h2>Our Story</h2>
+                            <p>Founded by a team of AI researchers and logistics experts, Ugunja emerged from the recognition that the LPG industry was ripe for digital transformation. We identified four critical pain points that were costing companies millions and putting consumers at risk.</p>
+                            <p>Through extensive research and development, we created an integrated Intelligence Engine that doesn't just solve these problems individually, but creates synergies between solutions that amplify their effectiveness.</p>
+                            <div class="story-highlights">
+                                <div class="highlight-item" onclick="showStoryDetail('innovation')">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Innovation-driven approach</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="highlight-item" onclick="showStoryDetail('customer')">
+                                    <i class="fas fa-users"></i>
+                                    <span>Customer-centric solutions</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="highlight-item" onclick="showStoryDetail('sustainability')">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>Sustainable practices</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="story-visual">
+                            <div class="timeline">
+                                <div class="timeline-item" onclick="showTimelineDetail('2023')">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <h4>2023</h4>
+                                        <p>Company founded with AI research focus</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item" onclick="showTimelineDetail('2024-q1')">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <h4>Q1 2024</h4>
+                                        <p>First AI models developed and tested</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item" onclick="showTimelineDetail('2024-q4')">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <h4>Q4 2024</h4>
+                                        <p>Integrated Intelligence Engine launched</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section class="team-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Meet Our Team</h2>
+                        <p>Experts in AI, logistics, and industry transformation</p>
+                    </div>
+                    <div class="team-grid">
+                        <div class="team-member" onclick="showTeamMemberDetail('sarah')">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>Dr. Sarah Chen</h4>
+                            <p class="member-role">Chief AI Officer</p>
+                            <p class="member-bio">PhD in Machine Learning, 10+ years in predictive analytics</p>
+                            <button class="member-btn">
+                                <i class="fas fa-info-circle"></i>
+                                View Profile
+                            </button>
+                        </div>
+                        <div class="team-member" onclick="showTeamMemberDetail('michael')">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                            <h4>Michael Rodriguez</h4>
+                            <p class="member-role">Head of Logistics</p>
+                            <p class="member-bio">15+ years in supply chain optimization and fleet management</p>
+                            <button class="member-btn">
+                                <i class="fas fa-info-circle"></i>
+                                View Profile
+                            </button>
+                        </div>
+                        <div class="team-member" onclick="showTeamMemberDetail('emily')">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <h4>Emily Johnson</h4>
+                            <p class="member-role">Security & Authentication Lead</p>
+                            <p class="member-bio">Cybersecurity expert with focus on IoT and blockchain</p>
+                            <button class="member-btn">
+                                <i class="fas fa-info-circle"></i>
+                                View Profile
+                            </button>
+                        </div>
+                        <div class="team-member" onclick="showTeamMemberDetail('david')">
+                            <div class="member-avatar">
+                                <i class="fas fa-user-chart"></i>
+                            </div>
+                            <h4>David Kim</h4>
+                            <p class="member-role">Data Science Director</p>
+                            <p class="member-bio">Specialist in demand forecasting and predictive modeling</p>
+                            <button class="member-btn">
+                                <i class="fas fa-info-circle"></i>
+                                View Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SOLUTIONS PAGE -->
+        <div class="page" id="solutions" data-page="solutions" style="display: none;">
+            <!-- Solutions Hero -->
+            <section class="solutions-hero">
+                <div class="container">
+                    <div class="solutions-hero-content">
+                        <h1>AI-Powered Solutions</h1>
+                        <p class="hero-subtitle">Solving the four core challenges in LPG logistics with intelligent technology</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problems Overview -->
+            <section class="problems-overview">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Industry Challenges We Solve</h2>
+                        <p>Addressing critical pain points that cost the industry billions annually</p>
+                    </div>
+                    <div class="problems-grid">
+                        <div class="problem-card">
+                            <div class="problem-number">01</div>
+                            <div class="problem-icon">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <h3>Inefficient Deliveries</h3>
+                            <p>High fuel costs, delayed deliveries, and suboptimal routing leading to customer dissatisfaction and increased operational expenses.</p>
+                            <div class="problem-impact">
+                                <span class="impact-label">Annual Cost Impact:</span>
+                                <span class="impact-value">$2.3B Industry-wide</span>
+                            </div>
+                            <button class="solution-btn" onclick="alert('Route Optimization: AI reduces fuel costs by 40% and delivery time by 60%')">
+                                <i class="fas fa-lightbulb"></i>
+                                View Solution
+                            </button>
+                        </div>
+                        <div class="problem-card">
+                            <div class="problem-number">02</div>
+                            <div class="problem-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h3>Unexpected Breakdowns</h3>
+                            <p>Unplanned maintenance, fleet downtime, and emergency repairs causing service disruptions and revenue loss.</p>
+                            <div class="problem-impact">
+                                <span class="impact-label">Downtime Cost:</span>
+                                <span class="impact-value">$15K per incident</span>
+                            </div>
+                            <button class="solution-btn" onclick="alert('Predictive Maintenance: AI prevents 85% of unexpected breakdowns')">
+                                <i class="fas fa-lightbulb"></i>
+                                View Solution
+                            </button>
+                        </div>
+                        <div class="problem-card">
+                            <div class="problem-number">03</div>
+                            <div class="problem-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3>Unpredictable Demand</h3>
+                            <p>Stock-outs, over-stocking, and poor inventory management resulting in lost sales and increased carrying costs.</p>
+                            <div class="problem-impact">
+                                <span class="impact-label">Inventory Waste:</span>
+                                <span class="impact-value">25% Average Loss</span>
+                            </div>
+                            <button class="solution-btn" onclick="alert('Demand Forecasting: AI predicts demand with 95% accuracy')">
+                                <i class="fas fa-lightbulb"></i>
+                                View Solution
+                            </button>
+                        </div>
+                        <div class="problem-card">
+                            <div class="problem-number">04</div>
+                            <div class="problem-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3>Counterfeit Cylinders</h3>
+                            <p>Safety risks, brand damage, and regulatory compliance issues from fake or unsafe LPG cylinders in the market.</p>
+                            <div class="problem-impact">
+                                <span class="impact-label">Safety Incidents:</span>
+                                <span class="impact-value">12% Annual Increase</span>
+                            </div>
+                            <button class="solution-btn" onclick="alert('Digital Authentication: 100% authenticity verification through blockchain')">
+                                <i class="fas fa-lightbulb"></i>
+                                View Solution
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROI Calculator -->
+            <section class="roi-calculator">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Calculate Your ROI</h2>
+                        <p>See how much Ugunja can save your business</p>
+                    </div>
+                    <div class="calculator-container">
+                        <div class="calculator-inputs">
+                            <div class="input-group">
+                                <label for="vehicles">Number of Vehicles:</label>
+                                <input type="number" id="vehicles" value="50" onchange="calculateROI()" min="1" max="1000">
+                                <div class="input-slider">
+                                    <input type="range" id="vehiclesSlider" min="1" max="500" value="50" onchange="updateVehicles(this.value)">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="monthly-fuel">Monthly Fuel Cost ($):</label>
+                                <input type="number" id="monthly-fuel" value="25000" onchange="calculateROI()" min="1000" max="100000">
+                                <div class="input-slider">
+                                    <input type="range" id="fuelSlider" min="5000" max="100000" value="25000" step="1000" onchange="updateFuel(this.value)">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="maintenance">Monthly Maintenance ($):</label>
+                                <input type="number" id="maintenance" value="15000" onchange="calculateROI()" min="1000" max="50000">
+                                <div class="input-slider">
+                                    <input type="range" id="maintenanceSlider" min="2000" max="50000" value="15000" step="500" onchange="updateMaintenance(this.value)">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="calculator-results">
+                            <h3>Projected Annual Savings</h3>
+                            <div class="savings-breakdown">
+                                <div class="savings-item">
+                                    <span class="savings-label">Fuel Cost Reduction (40%):</span>
+                                    <span class="savings-value" id="fuel-savings">$120,000</span>
+                                </div>
+                                <div class="savings-item">
+                                    <span class="savings-label">Maintenance Savings (30%):</span>
+                                    <span class="savings-value" id="maintenance-savings">$54,000</span>
+                                </div>
+                                <div class="savings-item total">
+                                    <span class="savings-label">Total Annual Savings:</span>
+                                    <span class="savings-value" id="total-savings">$174,000</span>
+                                </div>
+                            </div>
+                            <div class="roi-actions">
+                                <button class="btn-primary" onclick="generateROIReport()">
+                                    <i class="fas fa-download"></i>
+                                    Generate Report
+                                </button>
+                                <button class="btn-secondary" onclick="shareROI()">
+                                    <i class="fas fa-share"></i>
+                                    Share Results
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- FEATURES PAGE -->
+        <div class="page" id="features" data-page="features" style="display: none;">
+            <!-- Features Hero -->
+            <section class="features-hero">
+                <div class="container">
+                    <div class="features-hero-content">
+                        <h1>Intelligence Engine Features</h1>
+                        <p class="hero-subtitle">Comprehensive AI-powered capabilities for modern LPG logistics</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Features -->
+            <section class="core-features">
+                <div class="container">
+                    <div class="features-showcase">
+                        <div class="feature-showcase-item">
+                            <div class="feature-visual">
+                                <div class="feature-animation fleet">
+                                    <div class="fleet-icon">
+                                        <i class="fas fa-brain"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3>Fleet Intelligence</h3>
+                                <p>Real-time fleet monitoring and optimization with AI-driven insights that maximize operational efficiency and reduce costs.</p>
+                                <ul class="feature-benefits">
+                                    <li><i class="fas fa-check"></i> Real-time vehicle tracking</li>
+                                    <li><i class="fas fa-check"></i> Performance analytics</li>
+                                    <li><i class="fas fa-check"></i> Automated reporting</li>
+                                    <li><i class="fas fa-check"></i> Cost optimization</li>
+                                </ul>
+                                <button class="feature-btn" onclick="alert('Fleet Intelligence: Monitor 247 vehicles in real-time with 98% uptime')">
+                                    <i class="fas fa-play"></i>
+                                    Try Feature
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="feature-showcase-item reverse">
+                            <div class="feature-visual">
+                                <div class="feature-animation logistics">
+                                    <div class="logistics-icon">
+                                        <i class="fas fa-shipping-fast"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shipping-fast"></i>
+                                </div>
+                                <h3>Delivery & Logistics Intelligence</h3>
+                                <p>Smart routing and delivery optimization that reduces delivery time and fuel consumption through advanced algorithms.</p>
+                                <ul class="feature-benefits">
+                                    <li><i class="fas fa-check"></i> Dynamic route optimization</li>
+                                    <li><i class="fas fa-check"></i> Traffic-aware planning</li>
+                                    <li><i class="fas fa-check"></i> Delivery time prediction</li>
+                                    <li><i class="fas fa-check"></i> Customer notifications</li>
+                                </ul>
+                                <button class="feature-btn" onclick="alert('Logistics Intelligence: 1,432 routes optimized daily with 60% time savings')">
+                                    <i class="fas fa-play"></i>
+                                    Try Feature
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="feature-showcase-item">
+                            <div class="feature-visual">
+                                <div class="feature-animation support">
+                                    <div class="support-icon">
+                                        <i class="fas fa-headset"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h3>Better Customer Support</h3>
+                                <p>Enhanced customer experience with real-time tracking, proactive communication, and AI-powered support systems.</p>
+                                <ul class="feature-benefits">
+                                    <li><i class="fas fa-check"></i> 24/7 AI chat support</li>
+                                    <li><i class="fas fa-check"></i> Real-time order tracking</li>
+                                    <li><i class="fas fa-check"></i> Proactive notifications</li>
+                                    <li><i class="fas fa-check"></i> Multi-channel support</li>
+                                </ul>
+                                <button class="feature-btn" onclick="alert('Customer Support: 98% satisfaction rate with AI-powered assistance')">
+                                    <i class="fas fa-play"></i>
+                                    Try Feature
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Features Grid -->
+            <section class="advanced-features">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Advanced Capabilities</h2>
+                        <p>Cutting-edge features that set us apart</p>
+                    </div>
+                    <div class="advanced-features-grid">
+                        <div class="advanced-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-check"></i>
+                            </div>
+                            <h4>Better Trust</h4>
+                            <p>Digital authentication and safety verification for complete trust in every transaction.</p>
+                            <button class="mini-btn" onclick="alert('Trust System: Blockchain-secured certificates with 100% authenticity')">Demo</button>
+                        </div>
+                        <div class="advanced-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4>Reimagined Consumer Experience</h4>
+                            <p>Intuitive interfaces and seamless customer interactions across all touchpoints.</p>
+                            <button class="mini-btn" onclick="alert('Mobile Experience: Responsive design with 99% user satisfaction')">Demo</button>
+                        </div>
+                        <div class="advanced-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h4>Smart Operations & Workflow</h4>
+                            <p>Automated workflows and intelligent operational management for maximum efficiency.</p>
+                            <button class="mini-btn" onclick="alert('Smart Operations: 80% workflow automation with AI optimization')">Demo</button>
+                        </div>
+                        <div class="advanced-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h4>Data-Informed Decisions</h4>
+                            <p>Advanced analytics and insights for strategic decision making and business growth.</p>
+                            <button class="mini-btn" onclick="alert('Analytics: Real-time dashboards with predictive insights')">Demo</button>
+                        </div>
+                        <div class="advanced-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <h4>Voice Agent Integration</h4>
+                            <p>AI voice assistant for hands-free operations and natural language interactions. <strong>Now Live!</strong></p>
+                            <button class="mini-btn" onclick="toggleVoiceAgent()">Try Now</button>
+                        </div>
+                        <div class="advanced-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <h4>Cloud-Native Architecture</h4>
+                            <p>Scalable, secure, and reliable cloud infrastructure for global operations.</p>
+                            <button class="mini-btn" onclick="alert('Cloud Infrastructure: 99.9% uptime with global scalability')">Demo</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="page" id="demo" data-page="demo" style="display: none;">
+            <!-- Demo Hero -->
+            <section class="demo-hero">
+                <div class="container">
+                    <div class="demo-hero-content">
+                        <h1>Experience Ugunja in Action</h1>
+                        <p class="hero-subtitle">Interactive demonstrations of our AI Intelligence Engine</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Demo -->
+            <section class="interactive-demo">
+                <div class="container">
+                    <div class="demo-container">
+                        <div class="demo-tabs">
+                            <button class="tab-btn active" onclick="switchDemoTab('route')" data-tab="route">
+                                <i class="fas fa-route"></i>
+                                Route Optimization
+                            </button>
+                            <button class="tab-btn" onclick="switchDemoTab('maintenance')" data-tab="maintenance">
+                                <i class="fas fa-tools"></i>
+                                Predictive Maintenance
+                            </button>
+                            <button class="tab-btn" onclick="switchDemoTab('demand')" data-tab="demand">
+                                <i class="fas fa-chart-bar"></i>
+                                Demand Forecasting
+                            </button>
+                            <button class="tab-btn" onclick="switchDemoTab('auth')" data-tab="auth">
+                                <i class="fas fa-qrcode"></i>
+                                Digital Authentication
+                            </button>
+                        </div>
+                        
+                        <div class="demo-content">
+                            <!-- Route Optimization Demo -->
+                            <div class="tab-content active" id="route-demo">
+                                <div class="demo-visual">
+                                    <div class="route-optimization-demo">
+                                        <div class="demo-header">
+                                            <h4>AI Route Optimization Engine</h4>
+                                            <div class="demo-controls">
+                                                <button class="demo-btn" onclick="startRouteOptimization()" id="routeOptimizeBtn">
+                                                    <i class="fas fa-play"></i>
+                                                    Start Optimization
+                                                </button>
+                                                <button class="demo-btn secondary" onclick="resetRouteDemo()" id="routeResetBtn">
+                                                    <i class="fas fa-redo"></i>
+                                                    Reset
+                                                </button>
+                                            </div>
+                                            <div class="optimization-status" id="optimizationStatus">Ready to Optimize</div>
+                                        </div>
+                                        <div class="route-visualization">
+                                            <div class="route-map">
+                                                <div class="route-path" data-route="1">
+                                                    <div class="route-segment"></div>
+                                                    <div class="delivery-stop start">
+                                                        <i class="fas fa-warehouse"></i>
+                                                        <span>Depot</span>
+                                                    </div>
+                                                </div>
+                                                <div class="route-path" data-route="2">
+                                                    <div class="route-segment"></div>
+                                                    <div class="delivery-stop">
+                                                        <i class="fas fa-map-marker-alt"></i>
+                                                        <span>Stop 1</span>
+                                                    </div>
+                                                </div>
+                                                <div class="route-path" data-route="3">
+                                                    <div class="route-segment"></div>
+                                                    <div class="delivery-stop">
+                                                        <i class="fas fa-map-marker-alt"></i>
+                                                        <span>Stop 2</span>
+                                                    </div>
+                                                </div>
+                                                <div class="route-path" data-route="4">
+                                                    <div class="route-segment"></div>
+                                                    <div class="delivery-stop end">
+                                                        <i class="fas fa-flag-checkered"></i>
+                                                        <span>Final</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="route-stats">
+                                            <div class="result-card">
+                                                <div class="result-icon">
+                                                    <i class="fas fa-gas-pump"></i>
+                                                </div>
+                                                <div class="result-data">
+                                                    <span class="result-value" id="distanceValue">-- km</span>
+                                                    <span class="result-label">Total Distance</span>
+                                                    <span class="result-improvement" id="distanceImprovement">--</span>
+                                                </div>
+                                            </div>
+                                            <div class="result-card">
+                                                <div class="result-icon">
+                                                    <i class="fas fa-clock"></i>
+                                                </div>
+                                                <div class="result-data">
+                                                    <span class="result-value" id="timeValue">-- hrs</span>
+                                                    <span class="result-label">Delivery Time</span>
+                                                    <span class="result-improvement" id="timeImprovement">--</span>
+                                                </div>
+                                            </div>
+                                            <div class="result-card">
+                                                <div class="result-icon">
+                                                    <i class="fas fa-dollar-sign"></i>
+                                                </div>
+                                                <div class="result-data">
+                                                    <span class="result-value" id="savingsValue">$--</span>
+                                                    <span class="result-label">Fuel Savings</span>
+                                                    <span class="result-improvement">Per route</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Maintenance Demo -->
+                            <div class="tab-content" id="maintenance-demo">
+                                <div class="demo-visual">
+                                    <div class="maintenance-dashboard">
+                                        <div class="demo-header">
+                                            <h4>Predictive Maintenance Dashboard</h4>
+                                            <div class="demo-controls">
+                                                <button class="demo-btn" onclick="simulateMaintenanceAlert()" id="maintenanceSimulateBtn">
+                                                    <i class="fas fa-exclamation-triangle"></i>
+                                                    Simulate Alert
+                                                </button>
+                                                <button class="demo-btn secondary" onclick="resetMaintenanceDemo()">
+                                                    <i class="fas fa-redo"></i>
+                                                    Reset
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="vehicle-fleet">
+                                            <div class="vehicle-card" data-vehicle="1">
+                                                <div class="vehicle-header">
+                                                    <div class="vehicle-icon">
+                                                        <i class="fas fa-truck"></i>
+                                                    </div>
+                                                    <div class="vehicle-info">
+                                                        <span class="vehicle-id">Truck #001</span>
+                                                        <div class="status-indicator green" id="status1"></div>
+                                                    </div>
+                                                    <div class="health-score" id="health1">98%</div>
+                                                </div>
+                                                <div class="vehicle-details">
+                                                    <div class="detail-item">
+                                                        <span class="detail-label">Engine Status:</span>
+                                                        <span class="detail-value" id="engine1">Excellent</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="detail-label">Next Service:</span>
+                                                        <span class="detail-value" id="service1">30 days</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="vehicle-card" data-vehicle="2">
+                                                <div class="vehicle-header">
+                                                    <div class="vehicle-icon">
+                                                        <i class="fas fa-truck"></i>
+                                                    </div>
+                                                    <div class="vehicle-info">
+                                                        <span class="vehicle-id">Truck #002</span>
+                                                        <div class="status-indicator yellow" id="status2"></div>
+                                                    </div>
+                                                    <div class="health-score" id="health2">85%</div>
+                                                </div>
+                                                <div class="vehicle-details">
+                                                    <div class="detail-item">
+                                                        <span class="detail-label">Engine Status:</span>
+                                                        <span class="detail-value" id="engine2">Good</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="detail-label">Next Service:</span>
+                                                        <span class="detail-value" id="service2">15 days</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="vehicle-card" data-vehicle="3">
+                                                <div class="vehicle-header">
+                                                    <div class="vehicle-icon">
+                                                        <i class="fas fa-truck"></i>
+                                                    </div>
+                                                    <div class="vehicle-info">
+                                                        <span class="vehicle-id">Truck #003</span>
+                                                        <div class="status-indicator green" id="status3"></div>
+                                                    </div>
+                                                    <div class="health-score" id="health3">98%</div>
+                                                </div>
+                                                <div class="vehicle-details">
+                                                    <div class="detail-item">
+                                                        <span class="detail-label">Engine Status:</span>
+                                                        <span class="detail-value" id="engine3">Excellent</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="detail-label">Next Service:</span>
+                                                        <span class="detail-value" id="service3">30 days</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Demand Forecasting Demo -->
+                            <div class="tab-content" id="demand-demo">
+                                <div class="demo-visual">
+                                    <div class="demand-forecasting">
+                                        <div class="demo-header">
+                                            <h4>Demand Forecasting Analytics</h4>
+                                            <div class="demo-controls">
+                                                <button class="demo-btn" onclick="generateForecast()" id="forecastBtn">
+                                                    <i class="fas fa-chart-line"></i>
+                                                    Generate Forecast
+                                                </button>
+                                                <button class="demo-btn secondary" onclick="resetDemandDemo()">
+                                                    <i class="fas fa-redo"></i>
+                                                    Reset
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="forecast-chart">
+                                            <div class="chart-bars">
+                                                <div class="bar historical" style="height: 80%;">
+                                                    <div class="bar-value">160</div>
+                                                    <div class="bar-label">Jan</div>
+                                                </div>
+                                                <div class="bar historical" style="height: 75%;">
+                                                    <div class="bar-value">150</div>
+                                                    <div class="bar-label">Feb</div>
+                                                </div>
+                                                <div class="bar predicted" style="height: 0%;">
+                                                    <div class="bar-value">--</div>
+                                                    <div class="bar-label">Mar</div>
+                                                </div>
+                                                <div class="bar predicted" style="height: 0%;">
+                                                    <div class="bar-value">--</div>
+                                                    <div class="bar-label">Apr</div>
+                                                </div>
+                                            </div>
+                                            <div class="forecast-insights">
+                                                <div class="insight-card">
+                                                    <h5>Accuracy</h5>
+                                                    <div class="insight-value" id="accuracyValue">--</div>
+                                                </div>
+                                                <div class="insight-card">
+                                                    <h5>Recommended Stock</h5>
+                                                    <div class="insight-value" id="stockValue">--</div>
+                                                </div>
+                                                <div class="insight-card">
+                                                    <h5>Potential Savings</h5>
+                                                    <div class="insight-value" id="savingsInsight">--</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Authentication Demo -->
+                            <div class="tab-content" id="auth-demo">
+                                <div class="demo-visual">
+                                    <div class="authentication-demo">
+                                        <div class="demo-header">
+                                            <h4>Digital Trust Certificate Scanner</h4>
+                                            <div class="demo-controls">
+                                                <button class="demo-btn" onclick="simulateQRScan()" id="scanBtn">
+                                                    <i class="fas fa-qrcode"></i>
+                                                    Simulate Scan
+                                                </button>
+                                                <button class="demo-btn secondary" onclick="resetAuthDemo()">
+                                                    <i class="fas fa-redo"></i>
+                                                    Reset
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="qr-scanner">
+                                            <div class="qr-code" id="qrCode">
+                                                <div class="qr-pattern"></div>
+                                                <div class="scan-line" id="scanLine"></div>
+                                            </div>
+                                            <div class="scan-result" id="scanResult">
+                                                <div class="result-header">
+                                                    <i class="fas fa-question-circle" id="resultIcon"></i>
+                                                    <span id="resultStatus">Ready to Scan</span>
+                                                </div>
+                                                <div class="cylinder-info">
+                                                    <div class="info-item">
+                                                        <span class="label">Cylinder ID:</span>
+                                                        <span class="value" id="cylinderId">--</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="label">Last Inspection:</span>
+                                                        <span class="value" id="inspectionDate">--</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="label">Safety Status:</span>
+                                                        <span class="value" id="safetyStatus">--</span>
+                                                    </div>
+                                                    <div class="info-item">
+                                                        <span class="label">Authenticity:</span>
+                                                        <span class="value" id="authenticityStatus">--</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div class="page" id="contact" data-page="contact" style="display: none;">
+            <!-- Contact Hero -->
+            <section class="contact-hero">
+                <div class="container">
+                    <div class="contact-hero-content">
+                        <h1>Get in Touch</h1>
+                        <p class="hero-subtitle">Ready to transform your LPG logistics? Let's discuss your needs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Form & Info -->
+            <section class="contact-section">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div class="contact-form-container">
+                            <h2>Send us a Message</h2>
+                            <form class="contact-form" onsubmit="handleContactSubmission(event)" id="contactForm">
+                                <div class="form-group">
+                                    <label for="name">Full Name *</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="company">Company Name</label>
+                                    <input type="text" id="company" name="company">
+                                </div>
+                                <div class="form-group">
+                                    <label for="interest">Area of Interest *</label>
+                                    <select id="interest" name="interest" required>
+                                        <option value="">Select an option</option>
+                                        <option value="route-optimization">Route Optimization</option>
+                                        <option value="predictive-maintenance">Predictive Maintenance</option>
+                                        <option value="demand-forecasting">Demand Forecasting</option>
+                                        <option value="digital-authentication">Digital Authentication</option>
+                                        <option value="full-platform">Complete Platform</option>
+                                        <option value="demo-request">Schedule Demo</option>
+                                        <option value="partnership">Partnership Opportunities</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea id="message" name="message" rows="5" placeholder="Tell us about your logistics challenges and how we can help..." required></textarea>
+                                </div>
+                                <div class="form-status" id="formStatus"></div>
+                                <button type="submit" class="btn-primary btn-large" id="submitContactBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Send Message</span>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="contact-info">
+                            <div class="contact-card" onclick="initiateEmailContact()">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h3>Email Us</h3>
+                                <p>info@ugunja.com</p>
+                                <p>sales@ugunja.com</p>
+                                <button class="contact-action-btn">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Send Email
+                                </button>
+                            </div>
+                            
+                            <div class="contact-card" onclick="initiatePhoneContact()">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <h3>Call Us</h3>
+                                <p>+1 (555) 123-4567</p>
+                                <p>+1 (555) 987-6543</p>
+                                <button class="contact-action-btn">
+                                    <i class="fas fa-phone-alt"></i>
+                                    Call Now
+                                </button>
+                            </div>
+                            
+                            <div class="contact-card" onclick="showLocationMap()">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <h3>Visit Us</h3>
+                                <p>Tech Hub, Innovation District</p>
+                                <p>San Francisco, CA 94105</p>
+                                <button class="contact-action-btn">
+                                    <i class="fas fa-map"></i>
+                                    View Map
+                                </button>
+                            </div>
+                            
+                            <div class="contact-card special" onclick="scheduleDemo()">
+                                <div class="contact-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <h3>Schedule Demo</h3>
+                                <p>Book a personalized demonstration</p>
+                                <p>of our AI platform</p>
+                                <button class="contact-action-btn primary">
+                                    <i class="fas fa-video"></i>
+                                    Book Demo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Stats -->
+                    <div class="contact-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number">24</span>
+                                <span class="stat-label">Hours Response Time</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number">500+</span>
+                                <span class="stat-label">Happy Clients</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">Satisfaction Rate</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">Support Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ugunja</h3>
+                    <p>AI-powered logistics and authentication platform for the LPG industry</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('demo')">Route Optimization</a></li>
+                        <li><a href="#" onclick="showPage('demo')">Predictive Maintenance</a></li>
+                        <li><a href="#" onclick="showPage('demo')">Demand Forecasting</a></li>
+                        <li><a href="#" onclick="showPage('demo')">Digital Authentication</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('demo')">Demo</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ugunja. All rights reserved. | Built for Hackathon Excellence 🏆</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contact form handler
+        function handleContactForm(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Sending...</span>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Thank you! Your message has been sent successfully. We\'ll get back to you within 24 hours.');
+                form.reset();
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i><span>Send Message</span>';
+                submitBtn.disabled = false;
+            }, 2000);
+        }
+
+        // ROI Calculator
+        function calculateROI() {
+            const vehicles = parseInt(document.getElementById('vehicles').value) || 0;
+            const monthlyFuel = parseInt(document.getElementById('monthly-fuel').value) || 0;
+            const maintenance = parseInt(document.getElementById('maintenance').value) || 0;
+            
+            const fuelSavings = (monthlyFuel * 12 * 0.4);
+            const maintenanceSavings = (maintenance * 12 * 0.3);
+            const totalSavings = fuelSavings + maintenanceSavings;
+            
+            // Update the display with animation
+            animateValue('fuel-savings', fuelSavings);
+            animateValue('maintenance-savings', maintenanceSavings);
+            animateValue('total-savings', totalSavings);
+            
+            // Update sliders to match inputs
+            document.getElementById('vehiclesSlider').value = vehicles;
+            document.getElementById('fuelSlider').value = monthlyFuel;
+            document.getElementById('maintenanceSlider').value = maintenance;
+        }
+        
+        function animateValue(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const duration = 1000;
+            const startTime = performance.now();
+            
+            function updateValue(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const currentValue = startValue + (targetValue - startValue) * progress;
+                
+                element.textContent = '$' + Math.floor(currentValue).toLocaleString();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateValue);
+                }
+            }
+            
+            requestAnimationFrame(updateValue);
+        }
+
+        // Initialize ROI calculator
+        setTimeout(calculateROI, 100);
+    </script>
+</body>
+</html>
